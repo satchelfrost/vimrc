@@ -74,6 +74,9 @@ augroup END
 set exrc
 set secure
 if has("viminfo")
-  let s:local_viminfo = getcwd() . '/.viminfo'
-  let &viminfofile = s:local_viminfo
+  let s:marker_file = getcwd() . '/.vimproject'
+  " only write the .viminfo file if this is an actual project
+  if filereadable(s:marker_file)
+    let &viminfofile = getcwd() . '/.viminfo'
+  endif
 endif
