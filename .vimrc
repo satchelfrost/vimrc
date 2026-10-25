@@ -69,3 +69,11 @@ augroup visual_commenting
     autocmd BufEnter * silent! vnoremap <silent> <C-_> :<C-u>keepp '<,'>s@^@\=b:comment_symbol<CR>
     autocmd BufEnter * silent! exec 'vnoremap <silent> <C-?> :<C-u>keepp ''<,''>s@^' . b:comment_symbol . '@<CR>'
 augroup END
+
+" project-specific .viminfo
+set exrc
+set secure
+if has("viminfo")
+  let s:local_viminfo = getcwd() . '/.viminfo'
+  let &viminfofile = s:local_viminfo
+endif
