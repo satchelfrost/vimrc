@@ -35,13 +35,17 @@ let mapleader = " "
 let loaded_matchparen=1
 
 " open up netrw file explorer
-nnoremap <Leader>pv :E<CR>
+nnoremap <Leader>pv :Ex<CR>
 
 " go to the next file in the buffer
 nnoremap <Leader>b :bn<CR>
 
 " paste to clipboard
 vnoremap <Leader>y "+y
+
+" multiple indents
+vnoremap > >gv
+vnoremap < <gv
 
 " remap control-c to escape
 inoremap <C-c> <Esc>
@@ -52,12 +56,19 @@ inoremap <C-c> <Esc>
 set listchars=tab:»·,trail:◘
 
 " Matching parens etc. (lately I don't like this feature)
-"inoremap ( ()<Left>
+inoremap ( ()<Left>
 "inoremap { {}<Left>
-"inoremap [ []<Left>
-"inoremap " ""<Left>
-"inoremap ' ''<Left>
-inoremap {<CR> {<CR>}<Esc>O
+inoremap [ []<Left>
+inoremap " ""<Left>
+inoremap ' ''<Left>
+"inoremap {<CR> {<CR>}<Esc>O
+inoremap {<CR> {<CR>}<Esc>
+
+" Start interactive EasyAlign in visual mode (e.g. vipga)
+xmap ga <Plug>(EasyAlign)
+
+" Start interactive EasyAlign for a motion/text object (e.g. gaip)
+nmap ga <Plug>(EasyAlign)
 
 " comment and uncomment
 augroup visual_commenting
