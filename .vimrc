@@ -64,6 +64,14 @@ inoremap ' ''<Left>
 "inoremap {<CR> {<CR>}<Esc>O
 inoremap {<CR> {<CR>}<Esc>
 
+" turn a one line if-statement into a bracketed e.g.:
+"
+"     if (something) x = 4;
+"                    ^
+"                    |
+"        move cursor here and use macro
+nnoremap {{ DA{<CR>}<Esc>O<C-r>"<Esc>
+
 " Start interactive EasyAlign in visual mode (e.g. vipga)
 xmap ga <Plug>(EasyAlign)
 
